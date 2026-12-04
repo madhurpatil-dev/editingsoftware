@@ -73,16 +73,10 @@
   .footer-copyright {
     grid-column: 2;
     grid-row: 1;
-    font-size: 0.75rem;
   }
 
   .brand-initials {
     width: 32px;
     height: 32px;
   }
-}
-
-.footer-brand:hover span:last-child {
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
 }

@@ -32,6 +32,6 @@ describe('FooterComponent', () => {
     expect(fixture.nativeElement.textContent).toContain(
       'Designed & built with care.',
     );
-    expect(fixture.nativeElement.textContent).toContain('© 2026 Madhur Patil');
+    expect(fixture.nativeElement.textContent).toContain('© 2027 Madhur Patil');
   });
 });
