@@ -4,10 +4,10 @@ This project uses [Angular CLI](https://github.com/angular/angular-cli) 22.3.
 
 ## Requirements
 
-- Node.js 26.14.0 LTS (see `.nvmrc`)
+- Node.js 26.15.0 LTS (see `.nvmrc`)
 - npm 12 or later
 
-With NVM for Windows, install and activate the project version using `nvm install 26.14.0` and `nvm use 26.14.0`.
+With NVM for Windows, install and activate the project version using `nvm install 26.15.0` and `nvm use 26.15.0`.
 
 ## Editor features
 
