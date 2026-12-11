@@ -1,4 +1,4 @@
-import { ComponentFixture, fakeAsync, TestBed, tick } from '@angular/core/testing';
+import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { MatIconModule } from '@angular/material/icon';
@@ -22,6 +22,11 @@ describe('TextEditorComponent', () => {
     fixture = TestBed.createComponent(TextEditorComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
+  });
+
+  afterEach(() => {
+    vi.useRealTimers();
+    vi.restoreAllMocks();
   });
 
   it('should create', () => {
@@ -50,19 +55,20 @@ describe('TextEditorComponent', () => {
     expect(component.saveStatus).toBe('Saved locally');
   });
 
-  it('automatically saves after editing pauses', fakeAsync(() => {
+  it('automatically saves after editing pauses', () => {
+    vi.useFakeTimers();
     component.editor.nativeElement.innerHTML = '<p>Draft</p>';
     component.onEditorInput();
     expect(component.saveStatus).toBe('Saving…');
 
-    tick(800);
+    vi.advanceTimersByTime(800);
 
     expect(localStorage.getItem('content')).toBe('<p>Draft</p>');
     expect(component.saveStatus).toBe('Saved locally');
-  }));
+  });
 
   it('saves with Ctrl+S and Command+S', () => {
-    spyOn(component, 'saveContent');
+    vi.spyOn(component, 'saveContent');
     const controlEvent = new KeyboardEvent('keydown', { key: 's', ctrlKey: true, cancelable: true });
     const commandEvent = new KeyboardEvent('keydown', { key: 's', metaKey: true, cancelable: true });
 
@@ -70,15 +76,15 @@ describe('TextEditorComponent', () => {
     component.handleKeyboardEvent(commandEvent);
 
     expect(component.saveContent).toHaveBeenCalledTimes(2);
-    expect(controlEvent.defaultPrevented).toBeTrue();
-    expect(commandEvent.defaultPrevented).toBeTrue();
+    expect(controlEvent.defaultPrevented).toBe(true);
+    expect(commandEvent.defaultPrevented).toBe(true);
   });
 
   it('toggles read-only state', () => {
     component.toggleReadOnly();
     fixture.detectChanges();
 
-    expect(component.isReadOnly).toBeTrue();
+    expect(component.isReadOnly).toBe(true);
     expect(fixture.nativeElement.querySelector('.editor').getAttribute('contenteditable')).toBe('false');
   });
 
